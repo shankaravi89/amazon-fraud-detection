@@ -1,0 +1,26 @@
+# ── Large data files ──────────────────────────────────────────
+*.json
+*.parquet
+*.snappy.parquet
+*.csv
+
+# ── Spark checkpoint directories ──────────────────────────────
+cleaned_data/
+labelled_data/
+features_saved/
+train_data_saved/
+test_data_saved/
+model_gbt/
+model_gbt_tuned/
+spark-temp/
+/tmp/
+
+# ── Spark temp files ──────────────────────────────────────────
+derby.log
+metastore_db/
+__pycache__/
+.ipynb_checkpoints/
+
+# ── System files ──────────────────────────────────────────────
+.DS_Store
+*.pyc
