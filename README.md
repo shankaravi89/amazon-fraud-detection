@@ -131,13 +131,65 @@ cd amazon-fraud-detection
 jupyter notebook CS6502_FraudDetection_Final.ipynb
 ```
 
-The SparkSession is pre-configured for macOS with:
+---
+
+## Platform Compatibility
+
+This notebook was developed and tested on **macOS**. A Windows-compatible configuration has also been verified. See the platform-specific setup instructions below.
+
+### macOS (developed and tested on)
+
+**System:** MacBook Air, Apple M-series chip, macOS, Anaconda, Python 3.13
+**Java:** Java 17 via Homebrew (`brew install openjdk@17`)
+
+Cells 1 and 2 as written in the notebook work as-is on macOS. The SparkSession is configured with:
 - `JAVA_HOME` set to `/opt/homebrew/opt/openjdk@17`
 - `spark.driver.memory = 6g`
 - `spark.sql.shuffle.partitions = 4`
 - `spark.local.dir = /tmp/spark-temp`
 
-Update the `JAVA_HOME` path if running on Windows or Linux.
+### Windows
+
+**Requirements:** Python 3.9+, Java 11 or 17 (added to system PATH), Anaconda, `findspark` package
+
+Replace Cells 1 and 2 of the notebook with the following:
+
+**Cell 1:**
+```python
+!pip install findspark
+import findspark
+findspark.init()
+import pyspark
+print(pyspark.__version__)
+```
+
+**Cell 2:**
+```python
+import os
+import sys
+from pyspark.sql import SparkSession
+
+os.makedirs("/tmp/spark-temp", exist_ok=True)
+
+spark = SparkSession.builder \
+    .appName("CS6502_FraudDetection") \
+    .master("local[*]") \
+    .config("spark.sql.shuffle.partitions", "4") \
+    .config("spark.driver.bindAddress",  "127.0.0.1") \
+    .config("spark.driver.host",         "127.0.0.1") \
+    .config("spark.local.dir",           "/tmp/spark-temp") \
+    .config("spark.driver.memory",       "6g") \
+    .config("spark.memory.fraction",     "0.6") \
+    .getOrCreate()
+
+spark.sparkContext.setLogLevel("ERROR")
+print("Spark started! Version:", spark.version)
+```
+
+The key differences from the macOS setup are:
+- `findspark` is required on Windows to locate the Spark installation
+- The `JAVA_HOME`, `PYSPARK_PYTHON`, and `PYSPARK_DRIVER_PYTHON` environment variables do not need to be set manually if Java is correctly added to the system PATH during installation
+- All other cells from Section 2 onward run identically on both platforms
 
 ### Google Colab
 
