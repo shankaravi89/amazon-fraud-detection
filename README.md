@@ -53,6 +53,7 @@ amazon-fraud-detection/
 ├── README_GitHub.md
 ├── requirements.txt
 ├── .gitignore
+├── Fraud detection analysis.pbix
 └── visualisations/                     # Generated chart PNGs (produced after running)
     ├── rating_distribution.png
     ├── yearly_reviews.png
@@ -102,6 +103,9 @@ The main notebook (`CS6502_FraudDetection_Final.ipynb`) is organised into 10 sec
 | 4.8 | Helpfulness Distribution | Informs Signal 6 (zero helpfulness) |
 | 4.9 | Burst Review Behaviour | Informs Signal 5 (burst posting) |
 
+### EDA Charts - Power BI version
+
+Some charts have been created using Power BI and has been included in .pbix file.
 ---
 
 ## Setup
