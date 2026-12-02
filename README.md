@@ -125,7 +125,7 @@ pip install pyspark==3.5.1 matplotlib seaborn numpy jupyter
 
 ```bash
 # Clone the repo
-git clone https://github.com/Vaibhav1511/amazon-fraud-detection.git
+git clone https://github.com/shankaravi89/amazon-fraud-detection.git
 cd amazon-fraud-detection
 
 # Place reviews_Electronics_5.json in your home directory
