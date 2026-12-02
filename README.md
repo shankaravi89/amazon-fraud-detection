@@ -48,7 +48,7 @@ GBT Confusion Matrix (test set, N = 335,288):
 
 ```
 amazon-fraud-detection/
-├── CS6502_FraudDetection_Final.ipynb   # Full pipeline — local Spark (main notebook)
+├── CS6502_FraudDetection.ipynb   # Full pipeline — local Spark (main notebook)
 ├── README.md
 ├── README_GitHub.md
 ├── requirements.txt
@@ -74,7 +74,7 @@ amazon-fraud-detection/
 
 ## Notebook Structure
 
-The main notebook (`CS6502_FraudDetection_Final.ipynb`) is organised into 10 sections:
+The main notebook (`CS6502_FraudDetection.ipynb`) is organised into 10 sections:
 
 | Section | Content |
 |---|---|
@@ -132,7 +132,7 @@ cd amazon-fraud-detection
 # (or update the path in Cell 5 of the notebook)
 
 # Launch Jupyter
-jupyter notebook CS6502_FraudDetection_Final.ipynb
+jupyter notebook CS6502_FraudDetection.ipynb
 ```
 
 ---
